@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mensagens Rápidas — iPhones</title>
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --shadow: 0 10px 24px rgba(17,24,39,.08);
+      --radius: 16px;
+      --accent:#2563eb;
+
+      /* Cores por categoria */
+      --c-atendimento:#38bdf8;
+      --c-objeções:#fb923c;
+      --c-upgrade:#22c55e;
+      --c-fechamento:#f472b6;
+      --c-posvenda:#60a5fa;
+      --c-remarketing:#a78bfa;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background: linear-gradient(180deg, #fbfcff 0%, var(--bg) 40%, #f3f6ff 100%);
+      color:var(--text);
+    }
+
+    header{
+      position:sticky; top:0; z-index:20;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .wrap{max-width:1050px; margin:0 auto; padding:14px 14px}
+    .top{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;}
+    h1{font-size:16px; margin:0; letter-spacing:.2px;}
+    .sub{color:var(--muted); font-size:12px; margin-top:4px}
+    .leftTitle{display:flex; flex-direction:column}
+
+    .controls{
+      display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+      width:100%;
+      margin-top:10px;
+    }
+    input[type="search"]{
+      flex:1;
+      min-width: 220px;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: #fff;
+      color:var(--text);
+      outline:none;
+    }
+    input[type="search"]::placeholder{color:#9ca3af}
+
+    .btn{
+      padding:11px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: #fff;
+      color:var(--text);
+      cursor:pointer;
+      transition:.15s transform ease, .15s opacity ease, .15s box-shadow ease;
+      user-select:none;
+      box-shadow: 0 6px 16px rgba(17,24,39,.05);
+      white-space:nowrap;
+    }
+    .btn.primary{
+      background: var(--accent);
+      color:#fff;
+      border-color: rgba(37,99,235,.2);
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn:active{transform: translateY(0px); opacity:.92}
+
+    main .wrap{padding-top:14px; padding-bottom:34px}
+
+    /* Acordeão de categorias */
+    .accordion{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    details{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    summary{
+      cursor:pointer;
+      padding:12px 14px;
+      font-weight:900;
+      font-size:13px;
+      list-style:none;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      user-select:none;
+      position:relative;
+    }
+    summary::-webkit-details-marker{display:none}
+    .sumLeft{display:flex; align-items:center; gap:10px}
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--cat);
+      box-shadow: 0 0 0 4px rgba(0,0,0,.04);
+    }
+    .sumRight{color:var(--muted); font-weight:700; font-size:12px}
+    .panel{padding:0 12px 12px 12px}
+
+    /* Cards dentro da categoria */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr; /* sempre 1 coluna (mobile) */
+      gap:12px;
+      margin-top:10px;
+    }
+    .card{
+      position:relative;
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 20px rgba(17,24,39,.06);
+      overflow:hidden;
+    }
+    .bar{
+      position:absolute; left:0; top:0; bottom:0;
+      width:6px;
+      background: var(--cat);
+    }
+    .cardInner{padding:14px 14px 12px 16px}
+    .meta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center; justify-content:space-between;
+      margin-bottom:8px;
+    }
+    .title{font-weight:900; font-size:14px; margin:0;}
+    .pill{
+      font-size:11px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: #f9fafb;
+      color: var(--text);
+    }
+    .text{
+      color:#111827;
+      font-size:13px;
+      line-height:1.4;
+      white-space:pre-wrap;
+      background:#f9fafb;
+      border:1px solid var(--line);
+      padding:10px;
+      border-radius:12px;
+    }
+    .actions{
+      margin-top:10px;
+      display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    }
+    .mini{
+      font-size:13px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--text);
+      cursor:pointer;
+      transition:.15s ease;
+      box-shadow: 0 6px 16px rgba(17,24,39,.05);
+    }
+    .mini:hover{transform: translateY(-1px)}
+    .hint{color:var(--muted); font-size:12px}
+    .count{color:var(--muted); font-size:12px}
+
+    /* Modal */
+    .backdrop{
+      position:fixed; inset:0; z-index:50;
+      background: rgba(17,24,39,.35);
+      display:none;
+      align-items:flex-end;
+      justify-content:center;
+      padding:10px;
+    }
+    .modal{
+      width:min(900px, 100%);
+      background:#fff;
+      border-radius: 18px;
+      border:1px solid var(--line);
+      box-shadow: 0 20px 40px rgba(17,24,39,.18);
+      overflow:hidden;
+    }
+    .modalHeader{
+      padding:12px 14px;
+      border-bottom:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .modalHeader h2{margin:0; font-size:14px}
+    .modalBody{padding:12px 14px}
+    .form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 640px){
+      .form{grid-template-columns: 1fr}
+      .backdrop{align-items:flex-end}
+    }
+    .field label{display:block; font-size:12px; color:var(--muted); margin-bottom:6px}
+    .field input, .field select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:#fff;
+      outline:none;
+      font-size:13px;
+    }
+    .modalFooter{
+      padding:12px 14px;
+      border-top:1px solid var(--line);
+      display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;
+      background:#fafafa;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%; bottom:14px; z-index:60;
+      transform:translateX(-50%);
+      background: #111827;
+      color:#fff;
+      padding:10px 12px;
+      border-radius:12px;
+      box-shadow: 0 14px 30px rgba(17,24,39,.25);
+      opacity:0;
+      pointer-events:none;
+      transition: .18s ease;
+      font-size:13px;
+      max-width: 92vw;
+    }
+    .toast.show{opacity:1; transform:translateX(-50%) translateY(-2px)}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="leftTitle">
+        <h1 id="titleTop">Mensagens Rápidas — Atendimento iPhones</h1>
+        <div class="sub">Categorias por cor • Toque para abrir/fechar • Pesquisa • Copiar • Variáveis</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Pesquisar: ex. 'entrada', 'tabela', 'upgrade', 'lacrado', 'bateria', 'remarketing'..." />
+      <button class="btn" id="clear">Limpar</button>
+      <button class="btn primary" id="openVars">Editar variáveis</button>
+    </div>
+
+    <div class="count" id="hint"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="accordion" id="accordion"></div>
+  </div>
+</main>
+
+<!-- Modal Variáveis -->
+<div class="backdrop" id="backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mvTitle">
+    <div class="modalHeader">
+      <h2 id="mvTitle">Editar variáveis</h2>
+      <button class="btn" id="closeVars">Fechar</button>
+    </div>
+    <div class="modalBody">
+      <div class="form" id="formVars"></div>
+      <div class="hint" style="margin-top:10px">
+        Dica: escolha a loja e o nome da atendente. Fica salvo no seu celular.
+      </div>
+    </div>
+    <div class="modalFooter">
+      <button class="btn" id="resetVars">Limpar campos</button>
+      <button class="btn primary" id="saveVars">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copiado ✅</div>
+
+<script>
+  // ====== LOJAS ======
+  const STORES = [
+    { key:"consultorio", name:"Consultório do iPhone" },
+    { key:"brunao", name:"Brunão do iPhone" }
+  ];
+  function getStoreName(key){
+    const s = STORES.find(x=>x.key===key);
+    return s ? s.name : STORES[0].name;
+  }
+
+  // ====== CATEGORIAS (acordeão) ======
+  const CATEGORIES = [
+    { key:"Atendimento", color:"var(--c-atendimento)" },
+    { key:"Objeções", color:"var(--c-objeções)" },
+    { key:"Upgrade", color:"var(--c-upgrade)" },
+    { key:"Fechamento", color:"var(--c-fechamento)" },
+    { key:"Pós Venda", color:"var(--c-posvenda)" },
+    { key:"Remarketing", color:"var(--c-remarketing)" }
+  ];
+  function catColor(cat){
+    const c = CATEGORIES.find(x=>x.key===cat);
+    return c ? c.color : "#2563eb";
+  }
+
+  // ====== VARIÁVEIS ======
+  const VAR_FIELDS = [
+    { key:"loja", label:"Loja", type:"select", options: STORES.map(s=>({value:s.key, label:s.name})) },
+    { key:"atendente", label:"Nome da atendente", placeholder:"Ex: Maria" },
+
+    { key:"nome", label:"Nome do cliente", placeholder:"Ex: Ana" },
+    { key:"modelo", label:"Modelo", placeholder:"Ex: iPhone 15 Pro" },
+    { key:"capacidade", label:"Capacidade", placeholder:"Ex: 256GB" },
+    { key:"cor", label:"Cor", placeholder:"Ex: Titânio Natural" },
+
+    { key:"valor", label:"Valor à vista", placeholder:"Ex: R$ 4.890" },
+    { key:"parcelas", label:"Parcelas", placeholder:"Ex: 12x" },
+    { key:"valor_parcela", label:"Valor da parcela", placeholder:"Ex: R$ 489" },
+
+    { key:"entrada", label:"Valor da entrada (estimado)", placeholder:"Ex: R$ 2.000" },
+    { key:"bateria", label:"Saúde da bateria (%)", placeholder:"Ex: 94%" },
+
+    { key:"link_google", label:"Link avaliação Google", placeholder:"Cole aqui" },
+    { key:"pix", label:"Chave PIX", placeholder:"Cole aqui" }
+  ];
+
+  const DEFAULT_VARS = Object.fromEntries(VAR_FIELDS.map(f=>[f.key,""]));
+  DEFAULT_VARS.loja = "consultorio";
+
+  let V = loadVars();
+  function loadVars(){
+    try{
+      const raw = localStorage.getItem("vars_loja_iphone_v4");
+      if(!raw) return {...DEFAULT_VARS};
+      return {...DEFAULT_VARS, ...JSON.parse(raw)};
+    }catch(e){
+      return {...DEFAULT_VARS};
+    }
+  }
+  function saveVars(){
+    localStorage.setItem("vars_loja_iphone_v4", JSON.stringify(V));
+  }
+
+  // ====== MENSAGENS (inclui Remarketing) ======
+  const M = [
+    // ATENDIMENTO
+    { category:"Atendimento", title:"Abertura (atendente + loja)",
+      text:
+`Oi {nome}! Tudo bem? 😊
+Me chamo {atendente}. Sou atendente do {loja_nome} e irei dar prosseguimento com seu atendimento.`
+    },
+    { category:"Atendimento", title:"Enviar tabela (seminovos/lacrados) — americano",
+      text:
+`Perfeito {nome}, vou estar lhe enviando nossa tabela de americanos seminovos e a de lacrados, assim você consegue verificar todos. 😀
+
+Se tiver qualquer dúvida, referente a modelo, configurações, etc, pode me chamar ok?`
+    },
+    { category:"Atendimento", title:"Prova social (9 anos + 3.000 clientes + Google)",
+      text:
+`{nome} você veio ao lugar certo! Somos uma loja com mais de 9 anos de história, oferecendo iPhones de qualidade e 100% originais.
+
+Já atendemos mais de 3.000 clientes satisfeitos que confiaram na gente para adquirir seus aparelhos, e temos nota máxima de recomendação no Google como reconhecimento do nosso trabalho. 💙📱`
+    },
+    { category:"Atendimento", title:"Pergunta rápida (modelo/GB/cor)",
+      text:
+`Pra eu te passar as opções certinhas, {nome} 😊
+Qual iPhone você quer + quantos GB + qual cor?
+E você prefere seminovo, upgrade ou lacrado?`
+    },
+
+    // OBJEÇÕES
+    { category:"Objeções", title:"Lacrado que não fabrica mais (16 Pro Max)",
+      text:
+`{nome}, te explico direitinho 😊📱
+No momento, não vamos ter o iPhone 16 Pro Max lacrado.
+
+Quando a Apple lança a nova geração (como agora o iPhone 17 Pro Max), ela descontinua oficialmente os modelos Pro da linha anterior, como o 16 Pro Max. Ou seja, eles deixam de ser produzidos e ficam bem mais difíceis de encontrar lacrados.
+
+Por isso, no momento tenho o 16 Pro Max seminovo, e o modelo lacrado e mais atual disponível é o iPhone 17 Pro Max, que já vem com as melhorias da nova geração.
+Se quiser, eu já te passo os valores e as opções dele 😊`
+    },
+    { category:"Objeções", title:"É tudo original? + saúde da bateria",
+      text:
+`Entendo total essa dúvida, {nome} 😊
+Pode ficar tranquilo(a): nossos iPhones são todos originais ✅
+
+Em aparelhos seminovos/upgrade, como é normal ter desgaste com o uso, a única coisa que pode ter sido trocada (quando aparece 100%) é a bateria. E quando isso acontece, a gente coloca uma bateria de excelente qualidade e com a mesma capacidade, pra manter a experiência perfeita.
+
+A saúde de bateria dos nossos aparelhos costuma ficar entre 90% e 100% na maioria.
+Se quiser, eu confirmo a % certinha do aparelho que você escolher.`
+    },
+    { category:"Objeções", title:"Achei caro (resposta elegante)",
+      text:
+`Eu entendo você, {nome} 🙏
+O valor muda bastante por causa de condição, garantia e segurança da compra.
+
+Se você me disser seu orçamento, eu te mostro a melhor opção custo-benefício (às vezes mudando só cor/capacidade já melhora bem).`
+    },
+    { category:"Objeções", title:"Cartão não passa (alternativas)",
+      text:
+`Acontece, {nome} 😅
+A gente pode tentar:
+• outra bandeira/cartão
+• reduzir as parcelas
+• ou fazer parte no PIX e parte no cartão
+
+Como você prefere que eu ajuste pra dar certo?`
+    },
+    { category:"Objeções", title:"Vou pensar (sem pressão)",
+      text:
+`Claro, {nome} 😊
+Quer que eu reserve no seu nome por um tempinho, ou prefere que eu te chame se entrar outra opção melhor?`
+    },
+
+    // UPGRADE
+    { category:"Upgrade", title:"Pedir permissão (questionário da entrada)",
+      text:
+`Para dar seu aparelho como entrada, preciso que responda um pequeno questionário para avaliarmos quanto ficaria a diferença. Posso estar enviando para você? 🙂`
+    },
+    { category:"Upgrade", title:"Formulário completo de avaliação",
+      text:
+`Poderia preencher esse formulário para avaliação do seu aparelho? 😁
+
+• Modelo do aparelho e a cor?
+-
+• Quantos gigas (Armazenamento)?
+-
+• É de Chip físico ou somente E-SIM?
+-
+• Qual a saúde da bateria?
+-
+• Funciona perfeitamente?
+-
+• Algo trincado ou quebrado?
+-
+• Já foi feito algum reparo?
+-
+• Possui nota fiscal?
+-
+• Possui caixa original?`
+    },
+    { category:"Upgrade", title:"Pré-requisitos do upgrade (backup/iCloud/senhas)",
+      text:
+`Perfeito, {nome}! Pra fazer o upgrade/troca sem dor de cabeça ✅
+Antes de trazer/enviar o seu iPhone, veja isso:
+
+1) Faça backup do iCloud (ou do computador) pra não perder nada
+2) Desative “Proteção de Dispositivo Roubado” (pra conseguir redefinir)
+3) Remova o iCloud do aparelho (sair do ID Apple / Buscar iPhone)
+4) Tenha a senha da tela e a senha do iCloud em mãos
+
+Se quiser, eu te explico o caminho no iPhone rapidinho.`
+    },
+    { category:"Upgrade", title:"Upgrade recusado (resposta pronta)",
+      text:
+`Olá {nome}, já temos uma resposta sobre seu upgrade!
+
+Nossa equipe realizou a avaliação dos dados informados, mas infelizmente não foi aceito como parte do pagamento no novo iPhone que você irá adquirir conosco. 😕
+
+Mas você ainda tem outras opções, como vender para amigos, conhecidos e marketplaces, podendo conseguir uma boa quantia e dar de entrada para comprar seu aparelho. 🙂`
+    },
+
+    // FECHAMENTO
+    { category:"Fechamento", title:"Fechamento (2 escolhas simples)",
+      text:
+`Fechado, {nome}! ✅
+Pra finalizar do jeito mais fácil:
+Você prefere:
+1) Retirar na loja, ou
+2) Entrega (motoboy / ponto combinado)
+
+E vai ser à vista ou no cartão?`
+    },
+    { category:"Fechamento", title:"PIX (reservar no nome do cliente)",
+      text:
+`No PIX fica {valor}. ✅
+Se quiser, eu te passo a chave ({pix}) e já deixo reservado no seu nome, {nome}.`
+    },
+    { category:"Fechamento", title:"Mensagem resumo pra encaminhar",
+      text:
+`Resumo rápido ✅
+📱 {modelo} {capacidade} {cor}
+💰 {valor} à vista | parcelamento disponível
+🧾 Nota fiscal no nome do cliente
+🛡️ Garantia de 1 ano
+Se quiser, eu reservo no seu nome por um tempinho.`
+    },
+
+    // PÓS VENDA
+    { category:"Pós Venda", title:"Pós-venda (confirmar recebimento + suporte)",
+      text:
+`Oi {nome}! 😊
+Só confirmando: recebeu tudo certinho?
+
+Se precisar de ajuda pra configurar, migrar dados ou iCloud, me chama que eu te ajudo. ✅`
+    },
+    { category:"Pós Venda", title:"Pedir avaliação no Google",
+      text:
+`{nome}, obrigado(a) pela confiança! 💙
+Se puder deixar uma avaliação pra gente no Google, ajuda muito:
+{link_google} ⭐️`
+    },
+
+    // REMARKETING (novas frases)
+    { category:"Remarketing", title:"Remarketing 2h depois (leve)",
+      text:
+`Oi {nome}! 😊 Aqui é a {atendente} do {loja_nome}.
+Conseguiu dar uma olhadinha nas opções?
+Se me disser seu modelo/GB/cor preferidos, eu te mando as melhores opções do dia.`
+    },
+    { category:"Remarketing", title:"Remarketing no dia seguinte (com CTA)",
+      text:
+`Oi {nome}! Tudo bem? 😊
+Passando só pra te ajudar a decidir: você quer mais custo-benefício (seminovo/upgrade) ou faz questão do lacrado?
+Me responde com 1 letra: A) custo-benefício | B) lacrado 😄`
+    },
+    { category:"Remarketing", title:"Remarketing (entrada) — destravar",
+      text:
+`{nome}, caso você tenha um iPhone pra entrada, dá pra abater uma boa parte do valor 😊
+Quer que eu te mande o questionário rapidinho pra avaliar a diferença?`
+    },
+    { category:"Remarketing", title:"Remarketing (objeção caro) — alternativa",
+      text:
+`{nome}, pra encaixar melhor no orçamento, eu posso te sugerir opções bem próximas (mudando cor ou GB) que ficam mais em conta.
+Qual seu limite de valor pra eu te mandar 2 opções certeiras?`
+    },
+    { category:"Remarketing", title:"Remarketing (sem resposta) — sem cobrança",
+      text:
+`Oi {nome}! 😊
+Só passando pra dizer que fico à disposição.
+Quando quiser, me manda seu modelo/GB/cor ou seu orçamento que eu te ajudo a escolher rapidinho.`
+    },
+    { category:"Remarketing", title:"Remarketing (escassez elegante) — sem pressão",
+      text:
+`{nome}, só um toque rápido 😊
+Algumas opções acabam rápido durante o dia. Se você quiser, eu posso separar a melhor opção no seu nome por um tempinho enquanto você decide.`
+    },
+    { category:"Remarketing", title:"Remarketing (lacrado vs upgrade) — comparação simples",
+      text:
+`{nome}, pra te ajudar: 
+• Lacrado = novo, garantia Apple
+• Upgrade = mais econômico, excelente estado + garantia da loja
+
+Se me disser o que você prioriza (economia, câmera ou bateria), eu te recomendo a melhor opção. 😊`
+    }
+  ];
+
+  // ====== UI ELEMENTS ======
+  const accordion = document.getElementById("accordion");
+  const q = document.getElementById("q");
+  const clearBtn = document.getElementById("clear");
+  const hint = document.getElementById("hint");
+  const toast = document.getElementById("toast");
+  const titleTop = document.getElementById("titleTop");
+
+  const backdrop = document.getElementById("backdrop");
+  const openVars = document.getElementById("openVars");
+  const closeVars = document.getElementById("closeVars");
+  const resetVars = document.getElementById("resetVars");
+  const saveVarsBtn = document.getElementById("saveVars");
+  const formVars = document.getElementById("formVars");
+
+  function showToast(msg="Copiado ✅"){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(()=>toast.classList.remove("show"), 1400);
+  }
+
+  function fillVars(text){
+    const lojaNome = getStoreName(V.loja);
+    const merged = {...V, loja_nome: lojaNome};
+    return text.replace(/\{([a-zA-Z0-9_]+)\}/g, (m,k)=>{
+      const v = (merged[k] ?? "").trim();
+      return v ? v : m;
+    });
+  }
+
+  function matches(item, term){
+    if(!term) return true;
+    const t = term.toLowerCase();
+    return (
+      item.title.toLowerCase().includes(t) ||
+      item.text.toLowerCase().includes(t) ||
+      item.category.toLowerCase().includes(t)
+    );
+  }
+
+  function escapeHtml(str){
+    return str
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+  function escapeAttr(str){
+    return String(str)
+      .replaceAll("&","&amp;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;");
+  }
+
+  async function copyText(text){
+    try{
+      await navigator.clipboard.writeText(text);
+      showToast("Mensagem copiada ✅");
+    }catch(e){
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast("Copiado ✅");
+    }
+  }
+
+  function buildVarsForm(){
+    formVars.innerHTML = "";
+    VAR_FIELDS.forEach(f=>{
+      const div = document.createElement("div");
+      div.className = "field";
+      if(f.type === "select"){
+        const options = f.options.map(o=>{
+          const sel = (String(V[f.key]||"") === String(o.value)) ? "selected" : "";
+          return `<option value="${escapeAttr(o.value)}" ${sel}>${escapeHtml(String(o.label))}</option>`;
+        }).join("");
+        div.innerHTML = `
+          <label>${f.label}</label>
+          <select id="v_${f.key}">${options}</select>
+        `;
+      } else {
+        div.innerHTML = `
+          <label>${f.label}</label>
+          <input id="v_${f.key}" placeholder="${escapeAttr(f.placeholder || "")}" value="${escapeAttr(V[f.key] || "")}" />
+        `;
+      }
+      formVars.appendChild(div);
+    });
+  }
+
+  function openModal(){
+    buildVarsForm();
+    backdrop.style.display = "flex";
+  }
+  function closeModal(){
+    backdrop.style.display = "none";
+  }
+
+  function readVarsForm(){
+    VAR_FIELDS.forEach(f=>{
+      const el = document.getElementById("v_"+f.key);
+      V[f.key] = (el?.value ?? "").trim();
+    });
+  }
+
+  function filterMessagesByCategory(cat, term){
+    return M
+      .filter(m => m.category === cat)
+      .filter(m => matches(m, term))
+      .map(m => ({...m, rendered: fillVars(m.text)}));
+  }
+
+  function totalMatches(term){
+    return M.filter(m => matches(m, term)).length;
+  }
+
+  function render(){
+    const term = q.value.trim();
+    titleTop.textContent = `Mensagens Rápidas — ${getStoreName(V.loja)}`;
+
+    const total = totalMatches(term);
+    hint.innerHTML = `${total} mensagem(ns) encontradas`;
+
+    accordion.innerHTML = "";
+
+    CATEGORIES.forEach(cat=>{
+      const items = filterMessagesByCategory(cat.key, term);
+      if(term && items.length === 0) return; // se pesquisando, esconde categorias vazias
+
+      const details = document.createElement("details");
+      details.style.setProperty("--cat", catColor(cat.key));
+      details.open = false; // abas fechadas por padrão
+
+      const summary = document.createElement("summary");
+      summary.innerHTML = `
+        <span class="sumLeft"><span class="dot"></span>${cat.key}</span>
+        <span class="sumRight">${items.length} mensagem(ns)</span>
+      `;
+
+      const panel = document.createElement("div");
+      panel.className = "panel";
+
+      const grid = document.createElement("div");
+      grid.className = "grid";
+
+      items.forEach(m=>{
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.setProperty("--cat", catColor(cat.key));
+
+        card.innerHTML = `
+          <div class="bar"></div>
+          <div class="cardInner">
+            <div class="meta">
+              <p class="title">${escapeHtml(m.title)}</p>
+              <span class="pill">${escapeHtml(m.category)}</span>
+            </div>
+            <div class="text">${escapeHtml(m.rendered)}</div>
+            <div class="actions">
+              <button class="mini">📋 Copiar</button>
+              <span class="hint">Dica: preencha “Editar variáveis” pra copiar já pronto</span>
+            </div>
+          </div>
+        `;
+
+        card.querySelector("button.mini").onclick = ()=>copyText(m.rendered);
+        grid.appendChild(card);
+      });
+
+      panel.appendChild(grid);
+      details.appendChild(summary);
+      details.appendChild(panel);
+      accordion.appendChild(details);
+    });
+  }
+
+  // ====== EVENTOS ======
+  q.addEventListener("input", render);
+  clearBtn.addEventListener("click", ()=>{
+    q.value="";
+    render();
+    q.focus();
+  });
+
+  openVars.addEventListener("click", openModal);
+  closeVars.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", (e)=>{ if(e.target === backdrop) closeModal(); });
+
+  resetVars.addEventListener("click", ()=>{
+    V = {...DEFAULT_VARS};
+    buildVarsForm();
+  });
+
+  saveVarsBtn.addEventListener("click", ()=>{
+    readVarsForm();
+    saveVars();
+    closeModal();
+    render();
+    showToast("Variáveis salvas ✅");
+  });
+
+  render();
+</script>
+</body>
+</html>
